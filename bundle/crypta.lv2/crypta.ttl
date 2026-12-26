@@ -1,0 +1,735 @@
+@prefix atom:   <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+@prefix opts:   <http://lv2plug.in/ns/ext/options#> .
+@prefix patch:  <http://lv2plug.in/ns/ext/patch#> .
+@prefix pg:     <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz:    <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix state:  <http://lv2plug.in/ns/ext/state#> .
+@prefix units:  <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid:   <http://lv2plug.in/ns/ext/urid#> .
+@prefix work:   <http://lv2plug.in/ns/ext/worker#> .
+
+<urn:mod-cookbook:crypta#portGroup_group_1>
+    a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Input" ;
+    lv2:symbol "group_1" .
+
+<urn:mod-cookbook:crypta#portGroup_group_2>
+    a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Noise Gate" ;
+    lv2:symbol "group_2" .
+
+<urn:mod-cookbook:crypta#portGroup_group_3>
+    a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Crossover" ;
+    lv2:symbol "group_3" .
+
+<urn:mod-cookbook:crypta#portGroup_group_4>
+    a pg:InputGroup ;
+    lv2:index 3 ;
+    lv2:name "Low Band" ;
+    lv2:symbol "group_4" .
+
+<urn:mod-cookbook:crypta#portGroup_group_5>
+    a pg:InputGroup ;
+    lv2:index 4 ;
+    lv2:name "Drive Engine" ;
+    lv2:symbol "group_5" .
+
+<urn:mod-cookbook:crypta#portGroup_group_6>
+    a pg:InputGroup ;
+    lv2:index 5 ;
+    lv2:name "Mid Band" ;
+    lv2:symbol "group_6" .
+
+<urn:mod-cookbook:crypta#portGroup_group_7>
+    a pg:InputGroup ;
+    lv2:index 6 ;
+    lv2:name "High Band" ;
+    lv2:symbol "group_7" .
+
+<urn:mod-cookbook:crypta#portGroup_group_8>
+    a pg:InputGroup ;
+    lv2:index 7 ;
+    lv2:name "Cabinet" ;
+    lv2:symbol "group_8" .
+
+<urn:mod-cookbook:crypta#portGroup_group_9>
+    a pg:InputGroup ;
+    lv2:index 8 ;
+    lv2:name "EQ" ;
+    lv2:symbol "group_9" .
+
+<urn:mod-cookbook:crypta#portGroup_group_10>
+    a pg:InputGroup ;
+    lv2:index 9 ;
+    lv2:name "Output" ;
+    lv2:symbol "group_10" .
+
+<urn:mod-cookbook:crypta#impulse>
+    a lv2:Parameter ;
+    rdfs:label "Custom IR" ;
+    rdfs:comment "WAV or AIFF file for the Custom IR cabinet" ;
+    mod:fileTypes "cabsim" ;
+    rdfs:range atom:Path .
+
+<urn:mod-cookbook:crypta>
+    a lv2:Plugin , lv2:DistortionPlugin , doap:Project ;
+    doap:name "Crypta" ;
+    doap:license <http://spdx.org/licenses/AGPL-3.0-only.html> ;
+    doap:homepage <https://github.com/basilica-audio/Crypta> ;
+    doap:maintainer [ foaf:name "Basilica Audio" ] ;
+    mod:brand "Basilica Audio" ;
+    mod:label "Crypta" ;
+    rdfs:comment """Ported by HLG Audio Labs.
+
+Three-band bass processor: the lows stay clean and tight under their own compressor while the mids and highs are driven separately, from warm edge to fuzz.
+
+SPLIT LOW and SPLIT HIGH set where the bands meet. VOICING picks the high band's distortion: Gnaw, Wool or Razor. Noise gate, growl for the lows, 4-band EQ, four modelled bass cabinets and a safety clip are built in, and the cabinet also takes your own impulse responses: click its name on the plate. Settings that aren't on the plate, such as the drive engine and the growl, are in the plugin's settings.
+
+The original Crypta is by Yves Vogl / Basilica Audio, https://github.com/basilica-audio/Crypta. This is not an official Basilica Audio release.""" ;
+    lv2:minorVersion 5 ;
+    lv2:microVersion 0 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:requiredFeature opts:options , urid:map , work:schedule ;
+    lv2:extensionData opts:interface , state:interface , work:interface ;
+    patch:writable <urn:mod-cookbook:crypta#impulse> ;
+    lv2:port [
+        a lv2:InputPort , lv2:AudioPort ;
+        lv2:index 0 ;
+        lv2:symbol "in" ;
+        lv2:name "In"
+    ] , [
+        a lv2:OutputPort , lv2:AudioPort ;
+        lv2:index 1 ;
+        lv2:symbol "out" ;
+        lv2:name "Out"
+    ] , [
+        a lv2:InputPort , atom:AtomPort ;
+        lv2:index 2 ;
+        lv2:symbol "lv2_events_in" ;
+        lv2:name "Events Input" ;
+        rsz:minimumSize 2048 ;
+        atom:bufferType atom:Sequence ;
+        atom:supports patch:Message ;
+        lv2:designation lv2:control
+    ] , [
+        a lv2:OutputPort , atom:AtomPort ;
+        lv2:index 3 ;
+        lv2:symbol "lv2_events_out" ;
+        lv2:name "Events Output" ;
+        rsz:minimumSize 2048 ;
+        atom:bufferType atom:Sequence ;
+        atom:supports patch:Message ;
+        lv2:designation lv2:control
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 4 ;
+        lv2:symbol "inputGain" ;
+        lv2:name "Input Gain" ;
+        lv2:default 0 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_1>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 5 ;
+        lv2:symbol "gateEnabled" ;
+        lv2:name "Gate" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 6 ;
+        lv2:symbol "gateMode" ;
+        lv2:name "Gate Mode" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:enumeration , lv2:integer ;
+        lv2:scalePoint [ rdfs:label "Classic" ; rdf:value 0 ] , [ rdfs:label "Modern" ; rdf:value 1 ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 7 ;
+        lv2:symbol "gateThreshold" ;
+        lv2:name "Gate Threshold" ;
+        lv2:default -60 ;
+        lv2:minimum -80 ;
+        lv2:maximum 0 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 8 ;
+        lv2:symbol "gateRatio" ;
+        lv2:name "Gate Ratio" ;
+        lv2:default 10 ;
+        lv2:minimum 1 ;
+        lv2:maximum 20 ;
+        units:unit [ a units:Unit ; rdfs:label ":1" ; units:symbol ":1" ; units:render "%.1f:1" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 9 ;
+        lv2:symbol "gateAttack" ;
+        lv2:name "Gate Attack" ;
+        lv2:default 1 ;
+        lv2:minimum 0.1 ;
+        lv2:maximum 50 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "ms" ; units:symbol "ms" ; units:render "%.1f ms" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 10 ;
+        lv2:symbol "gateRelease" ;
+        lv2:name "Gate Release" ;
+        lv2:default 100 ;
+        lv2:minimum 5 ;
+        lv2:maximum 500 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "ms" ; units:symbol "ms" ; units:render "%.1f ms" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 11 ;
+        lv2:symbol "gateHysteresis" ;
+        lv2:name "Gate Hysteresis" ;
+        lv2:default 4 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 12 ;
+        lv2:symbol "gateHold" ;
+        lv2:name "Gate Hold" ;
+        lv2:default 20 ;
+        lv2:minimum 0 ;
+        lv2:maximum 500 ;
+        units:unit [ a units:Unit ; rdfs:label "ms" ; units:symbol "ms" ; units:render "%.1f ms" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 13 ;
+        lv2:symbol "gateScHpf" ;
+        lv2:name "Gate SC HPF" ;
+        lv2:default 80 ;
+        lv2:minimum 20 ;
+        lv2:maximum 400 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 14 ;
+        lv2:symbol "gateRange" ;
+        lv2:name "Gate Range" ;
+        lv2:default 60 ;
+        lv2:minimum 6 ;
+        lv2:maximum 90 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 15 ;
+        lv2:symbol "splitLowHz" ;
+        lv2:name "Low Split" ;
+        lv2:default 120 ;
+        lv2:minimum 60 ;
+        lv2:maximum 400 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_3>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 16 ;
+        lv2:symbol "splitHighHz" ;
+        lv2:name "High Split" ;
+        lv2:default 600 ;
+        lv2:minimum 300 ;
+        lv2:maximum 2000 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_3>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 17 ;
+        lv2:symbol "lowCompDetector" ;
+        lv2:name "Comp Detector" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:enumeration , lv2:integer ;
+        lv2:scalePoint [ rdfs:label "Classic Peak" ; rdf:value 0 ] , [ rdfs:label "Smooth RMS" ; rdf:value 1 ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 18 ;
+        lv2:symbol "lowCompThreshold" ;
+        lv2:name "Comp Threshold" ;
+        lv2:default -18 ;
+        lv2:minimum -60 ;
+        lv2:maximum 0 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 19 ;
+        lv2:symbol "lowCompRatio" ;
+        lv2:name "Comp Ratio" ;
+        lv2:default 2 ;
+        lv2:minimum 1 ;
+        lv2:maximum 20 ;
+        units:unit [ a units:Unit ; rdfs:label ":1" ; units:symbol ":1" ; units:render "%.1f:1" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 20 ;
+        lv2:symbol "lowCompKnee" ;
+        lv2:name "Comp Knee" ;
+        lv2:default 6 ;
+        lv2:minimum 0 ;
+        lv2:maximum 18 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 21 ;
+        lv2:symbol "lowCompAttack" ;
+        lv2:name "Comp Attack" ;
+        lv2:default 3 ;
+        lv2:minimum 0.1 ;
+        lv2:maximum 100 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "ms" ; units:symbol "ms" ; units:render "%.1f ms" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 22 ;
+        lv2:symbol "lowCompRelease" ;
+        lv2:name "Comp Release" ;
+        lv2:default 6 ;
+        lv2:minimum 5 ;
+        lv2:maximum 1000 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "ms" ; units:symbol "ms" ; units:render "%.1f ms" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 23 ;
+        lv2:symbol "lowCompAutoRelease" ;
+        lv2:name "Auto Release" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 24 ;
+        lv2:symbol "lowCompAutoMakeup" ;
+        lv2:name "Auto Makeup" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 25 ;
+        lv2:symbol "lowCompMakeup" ;
+        lv2:name "Comp Makeup" ;
+        lv2:default 0 ;
+        lv2:minimum -12 ;
+        lv2:maximum 24 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 26 ;
+        lv2:symbol "lowCompMix" ;
+        lv2:name "Comp Mix" ;
+        lv2:default 100 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 27 ;
+        lv2:symbol "lowLevel" ;
+        lv2:name "Low Level" ;
+        lv2:default 0 ;
+        lv2:minimum -24 ;
+        lv2:maximum 12 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 28 ;
+        lv2:symbol "lowGrowl" ;
+        lv2:name "Growl" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 29 ;
+        lv2:symbol "lowGrowlAmount" ;
+        lv2:name "Growl Amount" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 30 ;
+        lv2:symbol "lowGrowlTone" ;
+        lv2:name "Growl Tone" ;
+        lv2:default 50 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 31 ;
+        lv2:symbol "driveEngine" ;
+        lv2:name "Drive Engine" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:enumeration , lv2:integer ;
+        lv2:scalePoint [ rdfs:label "Classic" ; rdf:value 0 ] , [ rdfs:label "Circuit" ; rdf:value 1 ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_5>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 32 ;
+        lv2:symbol "midDrive" ;
+        lv2:name "Mid Drive" ;
+        lv2:default 30 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_6>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 33 ;
+        lv2:symbol "midLevel" ;
+        lv2:name "Mid Level" ;
+        lv2:default 0 ;
+        lv2:minimum -24 ;
+        lv2:maximum 12 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_6>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 34 ;
+        lv2:symbol "highTightHz" ;
+        lv2:name "High Tight" ;
+        lv2:default 100 ;
+        lv2:minimum 20 ;
+        lv2:maximum 500 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_7>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 35 ;
+        lv2:symbol "highVoicing" ;
+        lv2:name "High Voicing" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 2 ;
+        lv2:portProperty lv2:enumeration , lv2:integer ;
+        lv2:scalePoint [ rdfs:label "Gnaw" ; rdf:value 0 ] , [ rdfs:label "Wool" ; rdf:value 1 ] , [ rdfs:label "Razor" ; rdf:value 2 ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_7>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 36 ;
+        lv2:symbol "highDrive" ;
+        lv2:name "High Drive" ;
+        lv2:default 50 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_7>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 37 ;
+        lv2:symbol "highBias" ;
+        lv2:name "High Bias" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_7>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 38 ;
+        lv2:symbol "highTone" ;
+        lv2:name "High Tone" ;
+        lv2:default 50 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_7>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 39 ;
+        lv2:symbol "highBlend" ;
+        lv2:name "High Blend" ;
+        lv2:default 100 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_7>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 40 ;
+        lv2:symbol "highLevel" ;
+        lv2:name "High Level" ;
+        lv2:default 0 ;
+        lv2:minimum -24 ;
+        lv2:maximum 12 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_7>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 41 ;
+        lv2:symbol "irEnabled" ;
+        lv2:name "Cabinet On" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_8>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 42 ;
+        lv2:symbol "cabinet" ;
+        lv2:name "Cabinet" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 4 ;
+        lv2:portProperty lv2:enumeration , lv2:integer ;
+        lv2:scalePoint [ rdfs:label "8x10 Cone" ; rdf:value 0 ] , [ rdfs:label "8x10 Edge" ; rdf:value 1 ] , [ rdfs:label "1x15 Vintage" ; rdf:value 2 ] , [ rdfs:label "4x10 Horn" ; rdf:value 3 ] , [ rdfs:label "Custom IR" ; rdf:value 4 ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_8>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 43 ;
+        lv2:symbol "irMix" ;
+        lv2:name "Cabinet Mix" ;
+        lv2:default 100 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit [ a units:Unit ; rdfs:label "%" ; units:symbol "%" ; units:render "%.0f %%" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_8>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 44 ;
+        lv2:symbol "eqEnabled" ;
+        lv2:name "EQ" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 45 ;
+        lv2:symbol "eqLowShelfFreq" ;
+        lv2:name "Low Shelf Freq" ;
+        lv2:default 80 ;
+        lv2:minimum 40 ;
+        lv2:maximum 400 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 46 ;
+        lv2:symbol "eqLowShelfGain" ;
+        lv2:name "Low Shelf Gain" ;
+        lv2:default 0 ;
+        lv2:minimum -18 ;
+        lv2:maximum 18 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 47 ;
+        lv2:symbol "eqPeak1Freq" ;
+        lv2:name "Peak 1 Freq" ;
+        lv2:default 500 ;
+        lv2:minimum 100 ;
+        lv2:maximum 2000 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 48 ;
+        lv2:symbol "eqPeak1Gain" ;
+        lv2:name "Peak 1 Gain" ;
+        lv2:default 0 ;
+        lv2:minimum -18 ;
+        lv2:maximum 18 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 49 ;
+        lv2:symbol "eqPeak1Q" ;
+        lv2:name "Peak 1 Q" ;
+        lv2:default 0.7 ;
+        lv2:minimum 0.2 ;
+        lv2:maximum 5 ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 50 ;
+        lv2:symbol "eqPeak2Freq" ;
+        lv2:name "Peak 2 Freq" ;
+        lv2:default 2800 ;
+        lv2:minimum 500 ;
+        lv2:maximum 8000 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 51 ;
+        lv2:symbol "eqPeak2Gain" ;
+        lv2:name "Peak 2 Gain" ;
+        lv2:default 0 ;
+        lv2:minimum -18 ;
+        lv2:maximum 18 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 52 ;
+        lv2:symbol "eqPeak2Q" ;
+        lv2:name "Peak 2 Q" ;
+        lv2:default 0.7 ;
+        lv2:minimum 0.2 ;
+        lv2:maximum 5 ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 53 ;
+        lv2:symbol "eqHighShelfFreq" ;
+        lv2:name "High Shelf Freq" ;
+        lv2:default 5000 ;
+        lv2:minimum 2000 ;
+        lv2:maximum 16000 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit [ a units:Unit ; rdfs:label "Hz" ; units:symbol "Hz" ; units:render "%.0f Hz" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 54 ;
+        lv2:symbol "eqHighShelfGain" ;
+        lv2:name "High Shelf Gain" ;
+        lv2:default 0 ;
+        lv2:minimum -18 ;
+        lv2:maximum 18 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_9>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 55 ;
+        lv2:symbol "outputClip" ;
+        lv2:name "Safety Clip" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_10>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 56 ;
+        lv2:symbol "clipCeiling" ;
+        lv2:name "Clip Ceiling" ;
+        lv2:default 0 ;
+        lv2:minimum -12 ;
+        lv2:maximum 0 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_10>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 57 ;
+        lv2:symbol "outputGain" ;
+        lv2:name "Output Gain" ;
+        lv2:default -3.26 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_10>
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 58 ;
+        lv2:symbol "inputLevel" ;
+        lv2:name "Input Level" ;
+        lv2:minimum -60 ;
+        lv2:maximum 6 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_1>
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 59 ;
+        lv2:symbol "outputLevel" ;
+        lv2:name "Output Level" ;
+        lv2:minimum -60 ;
+        lv2:maximum 6 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_10>
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 60 ;
+        lv2:symbol "gateReduction" ;
+        lv2:name "Gate Reduction" ;
+        lv2:minimum 0 ;
+        lv2:maximum 20 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_2>
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 61 ;
+        lv2:symbol "compReduction" ;
+        lv2:name "Comp Reduction" ;
+        lv2:minimum 0 ;
+        lv2:maximum 20 ;
+        units:unit [ a units:Unit ; rdfs:label "dB" ; units:symbol "dB" ; units:render "%.1f dB" ] ;
+        pg:group <urn:mod-cookbook:crypta#portGroup_group_4>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 62 ;
+        lv2:symbol "lv2_enabled" ;
+        lv2:name "Enabled" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        lv2:designation lv2:enabled
+    ] .

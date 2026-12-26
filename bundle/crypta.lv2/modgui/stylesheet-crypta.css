@@ -1,0 +1,101 @@
+.crypta{{{cns}}} { position: absolute; width: 1019px; height: 643px; border-radius: 49px;
+  background: url(/resources/background.jpg{{{ns}}}) no-repeat; background-size: 1019px 643px; }
+.crypta{{{cns}}} .mod-pedal-input, .crypta{{{cns}}} .mod-pedal-output { top: 270px; }
+
+/* The turning part of each knob; the rest of it is in the background. */
+.crypta{{{cns}}} .crypta-knob, .crypta{{{cns}}} .crypta-selector { position: absolute; z-index: 21; cursor: pointer;
+  border-radius: 50%; background: url(/resources/knob.png{{{ns}}}) no-repeat; background-size: 100% 100%; }
+.crypta{{{cns}}} .crypta-selector { background-image: url(/resources/selector.png{{{ns}}}); }
+.crypta{{{cns}}} .crypta-zone { position: absolute; z-index: 22; cursor: pointer; }
+
+.crypta{{{cns}}} .crypta-lever { position: absolute; z-index: 21; cursor: pointer;
+  background: url(/resources/lever.png{{{ns}}}) no-repeat 0 0; background-size: auto 40px; }
+.crypta{{{cns}}} .crypta-lever.on { background-position: -40px 0; }
+.crypta{{{cns}}} .crypta-lever:hover { filter: brightness(1.2); }
+.crypta{{{cns}}} .crypta-lever:active { filter: brightness(0.8); }
+
+/* will-change keeps the needles on their own layers, so the plate isn't repainted under them. */
+.crypta{{{cns}}} .crypta-vu { position: absolute; overflow: hidden; border-radius: 50%; pointer-events: none; }
+.crypta{{{cns}}} .crypta-needle { position: absolute; background: #231a12;
+  -webkit-clip-path: polygon(33% 0, 67% 0, 92% 100%, 8% 100%); clip-path: polygon(33% 0, 67% 0, 92% 100%, 8% 100%);
+  transform-origin: 50% 89.29%; transform: rotate(-46deg); transition: transform 0.1s linear; will-change: transform; }
+.crypta{{{cns}}} .crypta-shadow { background: #000; opacity: 0.25; margin: 1.4px 0 0 0.9px; }
+
+/* The tubes' light, faded in by the script. Fading a layer costs the browser very little. */
+.crypta{{{cns}}} .crypta-glow { position: absolute; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none;
+  opacity: 0.15; transition: opacity 0.12s linear; will-change: opacity; backface-visibility: hidden; }
+
+/* The cabinet's name, and the list behind it. */
+.crypta{{{cns}}} .crypta-cabinet { position: absolute; z-index: 21; box-sizing: border-box; cursor: pointer; overflow: hidden;
+  padding: 0 4px; border: 1px solid #5d4828; border-radius: 3px; background: #0b0a08; box-shadow: inset 0 1px 4px #000;
+  color: #d9ae62; font-size: 11px; line-height: 20px; text-align: center; white-space: nowrap; text-overflow: ellipsis; }
+.crypta{{{cns}}} .crypta-cabinet:hover { border-color: #c9a05a; }
+.crypta{{{cns}}} .crypta-cabinets { display: none; position: absolute; z-index: 40; box-sizing: border-box; overflow-y: auto;
+  padding: 6px; border: 1px solid #c9a05a; border-radius: 5px; background: #12100d; box-shadow: 0 6px 24px #000;
+  color: #d9ae62; font-size: 13px; text-align: left; }
+.crypta{{{cns}}} .crypta-cabinets.open { display: block; }
+.crypta{{{cns}}} .crypta-files .mod-enumerated-list { display: block !important; }
+.crypta{{{cns}}} .crypta-choice, .crypta{{{cns}}} .crypta-files [mod-role=enumeration-option] { height: 24px; margin: 0;
+  padding: 0 8px; border-radius: 3px; cursor: pointer; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crypta{{{cns}}} .crypta-files .mod-hidden { display: none; }
+.crypta{{{cns}}} .crypta-choice:hover, .crypta{{{cns}}} .crypta-files [mod-role=enumeration-option]:hover { background: #33291a; }
+.crypta{{{cns}}} .crypta-choice.selected, .crypta{{{cns}}} .crypta-cabinets.custom .crypta-files .selected { background: #6b4f25; color: #fff0d0; }
+.crypta{{{cns}}} .crypta-heading { margin: 6px 0 2px; padding: 6px 8px 0; border-top: 1px solid #4a3a21; font-size: 11px; opacity: 0.75; }
+.crypta{{{cns}}} .crypta-hint { padding: 6px 8px 2px; font-size: 11px; line-height: 14px; opacity: 0.65; }
+
+.crypta{{{cns}}} .crypta-glow-left { left: 63.8px; top: 374.6px; width: 154px; height: 185px; }
+.crypta{{{cns}}} .crypta-glow-left { background-image: url(/resources/glow-left.png{{{ns}}}); }
+.crypta{{{cns}}} .crypta-glow-right { left: 800.1px; top: 375.5px; width: 153px; height: 185px; }
+.crypta{{{cns}}} .crypta-glow-right { background-image: url(/resources/glow-right.png{{{ns}}}); }
+.crypta{{{cns}}} .crypta-meterinput { left: 99.6px; top: 57.3px; width: 141px; height: 141px; }
+.crypta{{{cns}}} .crypta-meterinput .crypta-needle { left: 74.2px; top: 35.5px; width: 3.4px; height: 67.9px; }
+.crypta{{{cns}}} .crypta-meteroutput { left: 778.2px; top: 57.3px; width: 141px; height: 141px; }
+.crypta{{{cns}}} .crypta-meteroutput .crypta-needle { left: 74.2px; top: 35.5px; width: 3.4px; height: 67.9px; }
+.crypta{{{cns}}} .crypta-inputgain { left: 375.4px; top: 115.3px; width: 34px; height: 34px; }
+.crypta{{{cns}}} .crypta-splitlowhz { left: 447.4px; top: 115.3px; width: 34px; height: 34px; }
+.crypta{{{cns}}} .crypta-splithighhz { left: 519.4px; top: 115.3px; width: 34px; height: 34px; }
+.crypta{{{cns}}} .crypta-outputgain { left: 591.4px; top: 115.3px; width: 34px; height: 34px; }
+.crypta{{{cns}}} .crypta-bypass { left: 305.8px; top: 112.3px; width: 40px; height: 40px; }
+.crypta{{{cns}}} .crypta-outputclip { left: 655px; top: 112.3px; width: 40px; height: 40px; }
+.crypta{{{cns}}} .crypta-gatethreshold { left: 59.6px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-gateratio { left: 117.2px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-gateattack { left: 174.8px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-gaterelease { left: 232.4px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-gateenabled { left: 273.4px; top: 235.6px; width: 40px; height: 40px; }
+.crypta{{{cns}}} .crypta-lowcompthreshold { left: 415.1px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-lowcompratio { left: 482.6px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-lowcompattack { left: 550.1px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-lowcomprelease { left: 617.6px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-lowcompmakeup { left: 685.1px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-lowcompmix { left: 752.6px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-lowlevel { left: 820.1px; top: 239.6px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-middrive { left: 65.1px; top: 340.5px; width: 30px; height: 30px; }
+.crypta{{{cns}}} .crypta-midlevel { left: 129.9px; top: 340.5px; width: 30px; height: 30px; }
+.crypta{{{cns}}} .crypta-hightighthz { left: 204.6px; top: 340.5px; width: 30px; height: 30px; }
+.crypta{{{cns}}} .crypta-highdrive { left: 269.4px; top: 340.5px; width: 30px; height: 30px; }
+.crypta{{{cns}}} .crypta-hightone { left: 334.2px; top: 340.5px; width: 30px; height: 30px; }
+.crypta{{{cns}}} .crypta-highvoicing { left: 643px; top: 332.5px; width: 46px; height: 46px; }
+.crypta{{{cns}}} .crypta-highvoicing-0 { left: 628px; top: 306.3px; width: 26px; height: 75px; }
+.crypta{{{cns}}} .crypta-highvoicing-1 { left: 653px; top: 306.3px; width: 26px; height: 75px; }
+.crypta{{{cns}}} .crypta-highvoicing-2 { left: 678px; top: 306.3px; width: 26px; height: 75px; }
+.crypta{{{cns}}} .crypta-highblend { left: 715.8px; top: 340.5px; width: 30px; height: 30px; }
+.crypta{{{cns}}} .crypta-highlevel { left: 775.2px; top: 340.5px; width: 30px; height: 30px; }
+.crypta{{{cns}}} .crypta-eqlowshelffreq { left: 271.1px; top: 453.8px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqlowshelfgain { left: 347.6px; top: 453.8px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqpeak1freq { left: 424.1px; top: 453.8px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqpeak1gain { left: 500.6px; top: 453.8px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqpeak1q { left: 577.1px; top: 453.8px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqpeak2freq { left: 271.1px; top: 558.2px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqpeak2gain { left: 347.6px; top: 558.2px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqpeak2q { left: 424.1px; top: 558.2px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqhighshelffreq { left: 500.6px; top: 558.2px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqhighshelfgain { left: 577.1px; top: 558.2px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-eqenabled { left: 634.3px; top: 502px; width: 40px; height: 40px; }
+.crypta{{{cns}}} .crypta-irmix { left: 739.1px; top: 453.8px; width: 32px; height: 32px; }
+.crypta{{{cns}}} .crypta-irenabled { left: 735.1px; top: 556px; width: 40px; height: 40px; }
+.crypta{{{cns}}} .crypta-metergate { left: 309.9px; top: 220.8px; width: 66px; height: 66px; }
+.crypta{{{cns}}} .crypta-metergate .crypta-needle { left: 34.7px; top: 16.6px; width: 1.6px; height: 31.8px; }
+.crypta{{{cns}}} .crypta-metercomp { left: 873.1px; top: 214.3px; width: 79px; height: 79px; }
+.crypta{{{cns}}} .crypta-metercomp .crypta-needle { left: 41.6px; top: 19.9px; width: 1.9px; height: 38.0px; }
+.crypta{{{cns}}} .crypta-cabinet { left: 706.6px; top: 519.1px; width: 97px; height: 22px; }
+.crypta{{{cns}}} .crypta-cabinets { left: 696.6px; top: 279.8px; width: 297px; height: 236px; }

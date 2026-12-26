@@ -1,0 +1,80 @@
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix pset:   <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:mod-cookbook:crypta>
+    a lv2:Plugin , lv2:DistortionPlugin ;
+    lv2:binary <crypta_dsp.so> ;
+    rdfs:seeAlso <crypta.ttl> , <modgui.ttl> .
+
+<urn:mod-cookbook:crypta#preset-default>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Default" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-cab-colored-grind>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Cab-Colored Grind" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-circuit-foundation>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Circuit Foundation" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-circuit-grind>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Circuit Grind" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-circuit-knife>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Circuit Knife" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-clean-low--loud-top>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Clean Low, Loud Top" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-cut-through>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Cut Through" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-definition-only>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Definition Only" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-fuzz-wall>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Fuzz Wall" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-glue---grind>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Glue & Grind" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-sub-lock>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Sub Lock" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:crypta#preset-throat>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:crypta> ;
+    rdfs:label "Throat" ;
+    rdfs:seeAlso <presets.ttl> .
