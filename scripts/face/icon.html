@@ -1,0 +1,33 @@
+<div class="mod-pedal crypta{{{cns}}}">
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    @ELEMENTS@
+    <div class="crypta-cabinet" title="Cabinet: click to choose one or load your own IR"><span></span></div>
+    <div class="crypta-cabinets">
+        @CHOICES@
+        <div class="crypta-heading">Your own IRs</div>
+        {{#effect.parameters}}{{#path}}
+        <div class="mod-enumerated crypta-files" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
+            <div class="mod-enumerated-list">
+                {{#files}}
+                <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
+                {{/files}}
+            </div>
+        </div>
+        {{/path}}{{/effect.parameters}}
+        <div class="crypta-hint">Upload WAV or AIFF files to "Speaker Cabinets IRs" in MOD's file manager.</div>
+    </div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

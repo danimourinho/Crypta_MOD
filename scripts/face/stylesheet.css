@@ -1,0 +1,46 @@
+.crypta{{{cns}}} { position: absolute; width: @WIDTH@px; height: @HEIGHT@px; border-radius: @CORNER@px;
+  background: url(/resources/background.jpg{{{ns}}}) no-repeat; background-size: @WIDTH@px @HEIGHT@px; }
+.crypta{{{cns}}} .mod-pedal-input, .crypta{{{cns}}} .mod-pedal-output { top: @JACKS@px; }
+
+/* The turning part of each knob; the rest of it is in the background. */
+.crypta{{{cns}}} .crypta-knob, .crypta{{{cns}}} .crypta-selector { position: absolute; z-index: 21; cursor: pointer;
+  border-radius: 50%; background: url(/resources/knob.png{{{ns}}}) no-repeat; background-size: 100% 100%; }
+.crypta{{{cns}}} .crypta-selector { background-image: url(/resources/selector.png{{{ns}}}); }
+.crypta{{{cns}}} .crypta-zone { position: absolute; z-index: 22; cursor: pointer; }
+
+.crypta{{{cns}}} .crypta-lever { position: absolute; z-index: 21; cursor: pointer;
+  background: url(/resources/lever.png{{{ns}}}) no-repeat 0 0; background-size: auto @HIT@px; }
+.crypta{{{cns}}} .crypta-lever.on { background-position: -@HIT@px 0; }
+.crypta{{{cns}}} .crypta-lever:hover { filter: brightness(1.2); }
+.crypta{{{cns}}} .crypta-lever:active { filter: brightness(0.8); }
+
+/* will-change keeps the needles on their own layers, so the plate isn't repainted under them. */
+.crypta{{{cns}}} .crypta-vu { position: absolute; overflow: hidden; border-radius: 50%; pointer-events: none; }
+.crypta{{{cns}}} .crypta-needle { position: absolute; background: #231a12;
+  -webkit-clip-path: polygon(33% 0, 67% 0, 92% 100%, 8% 100%); clip-path: polygon(33% 0, 67% 0, 92% 100%, 8% 100%);
+  transform-origin: 50% @PIVOT@%; transform: rotate(-46deg); transition: transform 0.1s linear; will-change: transform; }
+.crypta{{{cns}}} .crypta-shadow { background: #000; opacity: 0.25; margin: 1.4px 0 0 0.9px; }
+
+/* The tubes' light, faded in by the script. Fading a layer costs the browser very little. */
+.crypta{{{cns}}} .crypta-glow { position: absolute; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none;
+  opacity: 0.15; transition: opacity 0.12s linear; will-change: opacity; backface-visibility: hidden; }
+
+/* The cabinet's name, and the list behind it. */
+.crypta{{{cns}}} .crypta-cabinet { position: absolute; z-index: 21; box-sizing: border-box; cursor: pointer; overflow: hidden;
+  padding: 0 4px; border: 1px solid #5d4828; border-radius: 3px; background: #0b0a08; box-shadow: inset 0 1px 4px #000;
+  color: #d9ae62; font-size: 11px; line-height: 20px; text-align: center; white-space: nowrap; text-overflow: ellipsis; }
+.crypta{{{cns}}} .crypta-cabinet:hover { border-color: #c9a05a; }
+.crypta{{{cns}}} .crypta-cabinets { display: none; position: absolute; z-index: 40; box-sizing: border-box; overflow-y: auto;
+  padding: 6px; border: 1px solid #c9a05a; border-radius: 5px; background: #12100d; box-shadow: 0 6px 24px #000;
+  color: #d9ae62; font-size: 13px; text-align: left; }
+.crypta{{{cns}}} .crypta-cabinets.open { display: block; }
+.crypta{{{cns}}} .crypta-files .mod-enumerated-list { display: block !important; }
+.crypta{{{cns}}} .crypta-choice, .crypta{{{cns}}} .crypta-files [mod-role=enumeration-option] { height: 24px; margin: 0;
+  padding: 0 8px; border-radius: 3px; cursor: pointer; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crypta{{{cns}}} .crypta-files .mod-hidden { display: none; }
+.crypta{{{cns}}} .crypta-choice:hover, .crypta{{{cns}}} .crypta-files [mod-role=enumeration-option]:hover { background: #33291a; }
+.crypta{{{cns}}} .crypta-choice.selected, .crypta{{{cns}}} .crypta-cabinets.custom .crypta-files .selected { background: #6b4f25; color: #fff0d0; }
+.crypta{{{cns}}} .crypta-heading { margin: 6px 0 2px; padding: 6px 8px 0; border-top: 1px solid #4a3a21; font-size: 11px; opacity: 0.75; }
+.crypta{{{cns}}} .crypta-hint { padding: 6px 8px 2px; font-size: 11px; line-height: 14px; opacity: 0.65; }
+
+@RULES@
